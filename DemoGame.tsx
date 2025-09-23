@@ -7,6 +7,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import AdvancedAISystem from './AdvancedAISystem';
 import EnhancedEconomicSystem from './EnhancedEconomicSystem';
 import UltraCareerSystem from './UltraCareerSystem';
+import IntegratedFinancialSystem from './IntegratedFinancialSystem';
+import VRARSystem from './VRARSystem';
+import MasterControlDashboard from './MasterControlDashboard';
 import { 
   Play, User, Trophy, Star, Zap, Heart, DollarSign, 
   Clock, Activity, Target, Award, TrendingUp, Brain,
@@ -29,7 +32,7 @@ interface GameSkills {
 }
 
 export function DemoGame() {
-  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event' | 'advanced'>('menu');
+  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event' | 'advanced' | 'master'>('menu');
   const [playerName, setPlayerName] = useState('Hotel Professional');
   const [stats, setStats] = useState<GameStats>({
     energy: 100,
@@ -165,11 +168,20 @@ export function DemoGame() {
                 
                 <Button 
                   onClick={() => setGamePhase('advanced')}
-                  className="bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-8 py-3 text-lg"
+                  className="bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-6 py-3 text-lg"
                   size="lg"
                 >
                   <Brain className="w-5 h-5 mr-2" />
                   Advanced Systems
+                </Button>
+                
+                <Button 
+                  onClick={() => setGamePhase('master')}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 text-lg"
+                  size="lg"
+                >
+                  <Crown className="w-5 h-5 mr-2" />
+                  Master Control
                 </Button>
               </div>
               
@@ -240,6 +252,66 @@ export function DemoGame() {
     );
   }
 
+  if (gamePhase === 'master') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-900 to-indigo-900 p-4">
+        <div className="max-w-7xl mx-auto space-y-6">
+          {/* Master Control Header */}
+          <Card className="bg-black/80 border-purple-500/50 backdrop-blur-md">
+            <CardContent className="p-4">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h1 className="text-3xl text-white font-bold flex items-center gap-2">
+                    <Crown className="w-8 h-8 text-purple-400" />
+                    Master Control Center v4.0
+                  </h1>
+                  <p className="text-purple-300">Ultimate command center for all hotel simulation systems</p>
+                </div>
+                <div className="flex space-x-4">
+                  <Button 
+                    onClick={() => setGamePhase('playing')}
+                    className="bg-gradient-to-r from-green-600 to-blue-600"
+                  >
+                    <Play className="w-4 h-4 mr-2" />
+                    Basic Game
+                  </Button>
+                  <Button 
+                    onClick={() => setGamePhase('advanced')}
+                    className="bg-gradient-to-r from-yellow-600 to-orange-600"
+                  >
+                    <Brain className="w-4 h-4 mr-2" />
+                    Advanced Systems
+                  </Button>
+                  <Button 
+                    onClick={() => setGamePhase('menu')}
+                    variant="outline"
+                    className="border-gray-600"
+                  >
+                    Main Menu
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <MasterControlDashboard 
+            playerStats={{
+              ...playerStats,
+              experience: stats.experience,
+              skills: skills,
+              performance: stats.performance
+            }}
+            gameWeek={Math.floor(stats.experience / 100) + 1}
+            onSystemUpdate={(metrics) => {
+              console.log('Master control update:', metrics);
+              // Update global game state based on system performance
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   if (gamePhase === 'advanced') {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
@@ -276,26 +348,55 @@ export function DemoGame() {
           </Card>
 
           {/* Advanced Systems Tabs */}
-          <Tabs defaultValue="ai" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-black/50 border border-purple-500/30">
-              <TabsTrigger value="ai" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <Tabs defaultValue="financial" className="w-full">
+            <TabsList className="grid w-full grid-cols-5 bg-black/50 border border-purple-500/30">
+              <TabsTrigger value="financial" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <DollarSign className="w-4 h-4 mr-2" />
+                Financial Suite
+              </TabsTrigger>
+              <TabsTrigger value="ai" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white">
                 <Brain className="w-4 h-4 mr-2" />
-                Neural AI System
+                Neural AI
               </TabsTrigger>
               <TabsTrigger value="economics" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
                 <BarChart3 className="w-4 h-4 mr-2" />
-                Economic Engine
+                Economics
               </TabsTrigger>
               <TabsTrigger value="career" className="data-[state=active]:bg-yellow-600 data-[state=active]:text-white">
                 <Crown className="w-4 h-4 mr-2" />
-                Ultra Career System
+                Career
+              </TabsTrigger>
+              <TabsTrigger value="vrar" className="data-[state=active]:bg-cyan-600 data-[state=active]:text-white">
+                <Eye className="w-4 h-4 mr-2" />
+                VR/AR
               </TabsTrigger>
             </TabsList>
+            
+            <TabsContent value="financial" className="mt-6">
+              <IntegratedFinancialSystem 
+                playerStats={{
+                  ...playerStats,
+                  experience: stats.experience,
+                  skills: skills,
+                  performance: stats.performance
+                }}
+                gameWeek={Math.floor(stats.experience / 100) + 1}
+                onFinancialUpdate={(snapshot) => {
+                  console.log('Financial update:', snapshot);
+                  // Update player stats based on financial performance
+                }}
+              />
+            </TabsContent>
             
             <TabsContent value="ai" className="mt-6">
               <AdvancedAISystem onNPCInteraction={(npc, action) => {
                 console.log('NPC Interaction:', npc.name, action);
-                // Handle NPC interactions
+                // Handle NPC interactions and update stats
+                setStats(prev => ({
+                  ...prev,
+                  experience: prev.experience + 5,
+                  performance: Math.min(100, prev.performance + 2)
+                }));
               }} />
             </TabsContent>
             
@@ -308,7 +409,23 @@ export function DemoGame() {
                 currentLevel={Math.floor(stats.experience / 100) + 1} 
                 playerStats={{
                   experience: stats.experience,
-                  skills: skills
+                  skills: skills,
+                  performance: stats.performance
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="vrar" className="mt-6">
+              <VRARSystem 
+                playerStats={playerStats}
+                onExperienceLaunch={(experienceId) => {
+                  console.log('Launching VR/AR experience:', experienceId);
+                  // Grant experience bonus for using advanced systems
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + 25,
+                    performance: Math.min(100, prev.performance + 5)
+                  }));
                 }}
               />
             </TabsContent>
@@ -343,6 +460,13 @@ export function DemoGame() {
                 >
                   <Brain className="w-4 h-4 mr-2" />
                   Advanced Systems
+                </Button>
+                <Button 
+                  onClick={() => setGamePhase('master')}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600"
+                >
+                  <Crown className="w-4 h-4 mr-2" />
+                  Master Control
                 </Button>
                 <Button 
                   onClick={() => setGamePhase('menu')}
