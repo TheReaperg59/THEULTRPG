@@ -3,9 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Progress } from './ui/progress';
 import { Badge } from './ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import AdvancedAISystem from './AdvancedAISystem';
+import EnhancedEconomicSystem from './EnhancedEconomicSystem';
+import UltraCareerSystem from './UltraCareerSystem';
 import { 
   Play, User, Trophy, Star, Zap, Heart, DollarSign, 
-  Clock, Activity, Target, Award, TrendingUp
+  Clock, Activity, Target, Award, TrendingUp, Brain,
+  BarChart3, Crown, Settings, Eye, Network
 } from 'lucide-react';
 
 interface GameStats {
@@ -24,7 +29,7 @@ interface GameSkills {
 }
 
 export function DemoGame() {
-  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event'>('menu');
+  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event' | 'advanced'>('menu');
   const [playerName, setPlayerName] = useState('Hotel Professional');
   const [stats, setStats] = useState<GameStats>({
     energy: 100,
@@ -148,27 +153,42 @@ export function DemoGame() {
             </div>
             
             <div className="text-center space-y-4">
-              <Button 
-                onClick={() => setGamePhase('playing')}
-                className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 text-lg"
-                size="lg"
-              >
-                <Play className="w-5 h-5 mr-2" />
-                Start Your Career Journey
-              </Button>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  onClick={() => setGamePhase('playing')}
+                  className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 text-lg"
+                  size="lg"
+                >
+                  <Play className="w-5 h-5 mr-2" />
+                  Start Career Journey
+                </Button>
+                
+                <Button 
+                  onClick={() => setGamePhase('advanced')}
+                  className="bg-gradient-to-r from-yellow-600 to-orange-600 text-white px-8 py-3 text-lg"
+                  size="lg"
+                >
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced Systems
+                </Button>
+              </div>
               
-              <div className="flex justify-center space-x-4 text-sm text-gray-400">
-                <div className="flex items-center">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-400 max-w-2xl mx-auto">
+                <div className="flex items-center justify-center">
                   <Trophy className="w-4 h-4 mr-1" />
                   100+ Achievements
                 </div>
-                <div className="flex items-center">
-                  <Star className="w-4 h-4 mr-1" />
-                  10 Career Levels
+                <div className="flex items-center justify-center">
+                  <Crown className="w-4 h-4 mr-1" />
+                  50 Career Levels
                 </div>
-                <div className="flex items-center">
-                  <Target className="w-4 h-4 mr-1" />
-                  1000+ Events
+                <div className="flex items-center justify-center">
+                  <Brain className="w-4 h-4 mr-1" />
+                  Neural AI NPCs
+                </div>
+                <div className="flex items-center justify-center">
+                  <BarChart3 className="w-4 h-4 mr-1" />
+                  Real-time Economics
                 </div>
               </div>
             </div>
@@ -220,6 +240,84 @@ export function DemoGame() {
     );
   }
 
+  if (gamePhase === 'advanced') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+        <div className="max-w-7xl mx-auto space-y-6">
+          {/* Advanced Systems Header */}
+          <Card className="bg-black/80 border-purple-500/50 backdrop-blur-md">
+            <CardContent className="p-4">
+              <div className="flex justify-between items-center">
+                <div>
+                  <h1 className="text-2xl text-white font-bold flex items-center gap-2">
+                    <Brain className="w-6 h-6 text-purple-400" />
+                    Advanced Systems Suite v2.0
+                  </h1>
+                  <p className="text-purple-300">Neural AI, Economic Simulation, and Ultra Career Progression</p>
+                </div>
+                <div className="flex space-x-4">
+                  <Button 
+                    onClick={() => setGamePhase('playing')}
+                    className="bg-gradient-to-r from-green-600 to-blue-600"
+                  >
+                    <Play className="w-4 h-4 mr-2" />
+                    Basic Game
+                  </Button>
+                  <Button 
+                    onClick={() => setGamePhase('menu')}
+                    variant="outline"
+                    className="border-gray-600"
+                  >
+                    Main Menu
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Advanced Systems Tabs */}
+          <Tabs defaultValue="ai" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 bg-black/50 border border-purple-500/30">
+              <TabsTrigger value="ai" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+                <Brain className="w-4 h-4 mr-2" />
+                Neural AI System
+              </TabsTrigger>
+              <TabsTrigger value="economics" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Economic Engine
+              </TabsTrigger>
+              <TabsTrigger value="career" className="data-[state=active]:bg-yellow-600 data-[state=active]:text-white">
+                <Crown className="w-4 h-4 mr-2" />
+                Ultra Career System
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="ai" className="mt-6">
+              <AdvancedAISystem onNPCInteraction={(npc, action) => {
+                console.log('NPC Interaction:', npc.name, action);
+                // Handle NPC interactions
+              }} />
+            </TabsContent>
+            
+            <TabsContent value="economics" className="mt-6">
+              <EnhancedEconomicSystem />
+            </TabsContent>
+            
+            <TabsContent value="career" className="mt-6">
+              <UltraCareerSystem 
+                currentLevel={Math.floor(stats.experience / 100) + 1} 
+                playerStats={{
+                  experience: stats.experience,
+                  skills: skills
+                }}
+              />
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
       <div className="max-w-6xl mx-auto space-y-6">
@@ -238,6 +336,13 @@ export function DemoGame() {
                 >
                   <Activity className="w-4 h-4 mr-2" />
                   New Event
+                </Button>
+                <Button 
+                  onClick={() => setGamePhase('advanced')}
+                  className="bg-gradient-to-r from-yellow-600 to-orange-600"
+                >
+                  <Brain className="w-4 h-4 mr-2" />
+                  Advanced Systems
                 </Button>
                 <Button 
                   onClick={() => setGamePhase('menu')}
