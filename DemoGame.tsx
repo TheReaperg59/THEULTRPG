@@ -10,6 +10,7 @@ import UltraCareerSystem from './UltraCareerSystem';
 import IntegratedFinancialSystem from './IntegratedFinancialSystem';
 import VRARSystem from './VRARSystem';
 import MasterControlDashboard from './MasterControlDashboard';
+import UltimateGameplayLoop from './UltimateGameplayLoop';
 import { 
   Play, User, Trophy, Star, Zap, Heart, DollarSign, 
   Clock, Activity, Target, Award, TrendingUp, Brain,
@@ -32,7 +33,7 @@ interface GameSkills {
 }
 
 export function DemoGame() {
-  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event' | 'advanced' | 'master'>('menu');
+  const [gamePhase, setGamePhase] = useState<'menu' | 'playing' | 'event' | 'advanced' | 'master' | 'ultimate'>('menu');
   const [playerName, setPlayerName] = useState('Hotel Professional');
   const [stats, setStats] = useState<GameStats>({
     energy: 100,
@@ -158,12 +159,12 @@ export function DemoGame() {
             <div className="text-center space-y-4">
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
-                  onClick={() => setGamePhase('playing')}
+                  onClick={() => setGamePhase('ultimate')}
                   className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 text-lg"
                   size="lg"
                 >
                   <Play className="w-5 h-5 mr-2" />
-                  Start Career Journey
+                  Ultimate Career Experience
                 </Button>
                 
                 <Button 
@@ -252,6 +253,10 @@ export function DemoGame() {
     );
   }
 
+  if (gamePhase === 'ultimate') {
+    return <UltimateGameplayLoop />;
+  }
+
   if (gamePhase === 'master') {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-900 to-indigo-900 p-4">
@@ -296,7 +301,6 @@ export function DemoGame() {
 
           <MasterControlDashboard 
             playerStats={{
-              ...playerStats,
               experience: stats.experience,
               skills: skills,
               performance: stats.performance
@@ -375,7 +379,6 @@ export function DemoGame() {
             <TabsContent value="financial" className="mt-6">
               <IntegratedFinancialSystem 
                 playerStats={{
-                  ...playerStats,
                   experience: stats.experience,
                   skills: skills,
                   performance: stats.performance
@@ -417,7 +420,11 @@ export function DemoGame() {
             
             <TabsContent value="vrar" className="mt-6">
               <VRARSystem 
-                playerStats={playerStats}
+                playerStats={{
+                  experience: stats.experience,
+                  skills: skills,
+                  performance: stats.performance
+                }}
                 onExperienceLaunch={(experienceId) => {
                   console.log('Launching VR/AR experience:', experienceId);
                   // Grant experience bonus for using advanced systems

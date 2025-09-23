@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
 import { Button } from './ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { 
   Eye, Headphones, Gamepad2, Monitor, Smartphone,
   Zap, Target, Activity, Settings, Cpu, Wifi,
-  Camera, Compass, Hand, MousePointer, Volume2
+  Camera, Compass, Hand, MousePointer, Volume2, CheckCircle
 } from 'lucide-react';
 
 // ============================================================================

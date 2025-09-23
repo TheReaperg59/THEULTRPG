@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
 import { Button } from './ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { 
   Bug, CheckCircle, AlertTriangle, Zap, Activity,
   Target, Eye, Settings, Monitor, Smartphone,
-  Cpu, Database, Network, Shield, Clock
+  Cpu, Database, Network, Shield, Clock, BarChart3
 } from 'lucide-react';
 
 // ============================================================================

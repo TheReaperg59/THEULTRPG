@@ -13,7 +13,8 @@ import ComprehensiveTestingSuite from './ComprehensiveTestingSuite';
 import { 
   Crown, Brain, BarChart3, DollarSign, Eye, Bug,
   Zap, Activity, Target, Award, Settings, Monitor,
-  Network, Database, Cpu, Shield, Rocket, Globe
+  Network, Database, Cpu, Shield, Rocket, Globe,
+  AlertTriangle, CheckCircle
 } from 'lucide-react';
 
 // ============================================================================
