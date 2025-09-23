@@ -10,9 +10,19 @@ import { GameSettings } from './GameSettings';
 import { AvatarSystem, AvatarGenerator } from './AvatarSystem';
 import { RelationshipNetwork } from './RelationshipNetwork';
 import { 
+  FloatingParticles, 
+  AnimatedGradientBackground, 
+  TypewriterText, 
+  GlitchText, 
+  HolographicCard,
+  FloatingActionButton,
+  GlowingProgressBar,
+  LoadingSpinner
+} from './VisualEffects';
+import { 
   Play, User, BookOpen, Trophy, Settings, Star, Clock, DollarSign, 
   Sparkles, Zap, Crown, TrendingUp, Users, Network, Eye, Target,
-  Award, Activity, BarChart3, Gamepad2, Music, Volume2
+  Award, Activity, BarChart3, Gamepad2, Music, Volume2, Brain, Rocket
 } from 'lucide-react';
 
 export function MainMenu() {
@@ -47,7 +57,9 @@ export function MainMenu() {
     <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
       isLoaded ? 'opacity-100' : 'opacity-0'
     }`}>
-      {/* Dynamic Background with Particles */}
+      {/* Ultra-Enhanced Background System */}
+      <AnimatedGradientBackground />
+      <FloatingParticles count={75} colors={['#a855f7', '#3b82f6', '#06b6d4', '#10b981', '#f59e0b']} />
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900"></div>
         
