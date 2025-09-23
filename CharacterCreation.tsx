@@ -1,4 +1,4 @@
-import React, { useState, Suspense } from 'react';
+import {useState, Suspense} from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';

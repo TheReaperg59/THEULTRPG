@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import {useState, useEffect} from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Progress } from './ui/progress';
 import { Badge } from './ui/badge';
@@ -6,8 +6,8 @@ import { Button } from './ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { 
   CloudRain, Sun, Snowflake, Wind, Thermometer, TrendingUp, TrendingDown,
-  Zap, Wifi, Droplets, Shield, Camera, Users, Clock, Star, AlertTriangle,
-  Phone, MessageSquare, Building, Car, Plane, Coffee, Bell, Activity
+  Zap, Wifi, Droplets, Shield, AlertTriangle,
+  Phone, MessageSquare, Coffee, Activity
 } from 'lucide-react';
 import { ultraAIEngine, WeatherSystem, EconomicFactors, HotelSystemStatus } from './UltraGameEngine';
 
@@ -29,7 +29,7 @@ export function AdvancedGameplayHUD({
   const [weather, setWeather] = useState<WeatherSystem | null>(null);
   const [economy, setEconomy] = useState<EconomicFactors | null>(null);
   const [hotelSystems, setHotelSystems] = useState<HotelSystemStatus | null>(null);
-  const [activeNotifications, setActiveNotifications] = useState<string[]>([]);
+  // const [activeNotifications, setActiveNotifications] = useState<string[]>([]);
   const [selectedTab, setSelectedTab] = useState('overview');
 
   useEffect(() => {

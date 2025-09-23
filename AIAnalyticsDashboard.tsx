@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Progress } from './ui/progress';
 import { Badge } from './ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { 
-  Brain, TrendingUp, Eye, Target, Zap, Activity, BarChart3, 
-  PieChart, LineChart, Map, Network, Lightbulb, Award, 
-  Users, Clock, DollarSign, Star, AlertTriangle
+  Brain, TrendingUp, Eye, Target, Activity, BarChart3, 
+  Network, Lightbulb, Award, 
+  Users, DollarSign, Star, AlertTriangle
 } from 'lucide-react';
 
 interface AnalyticsData {
@@ -80,7 +80,8 @@ export function AIAnalyticsDashboard({
   }, [playerStats, playerSkills, playerInfo, gameTime, relationships]);
 
   const generateAnalytics = (): AnalyticsData => {
-    const avgSkill = Object.values(playerSkills).reduce((a: number, b: number) => a + b, 0) / Object.keys(playerSkills).length;
+    const skillValues = Object.values(playerSkills) as number[];
+    const avgSkill = skillValues.reduce((a, b) => a + b, 0) / skillValues.length;
     const avgRelationship = relationships.reduce((sum, rel) => sum + rel.relationship, 0) / relationships.length;
     
     return {

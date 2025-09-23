@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations and effects */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(147, 51, 234, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(147, 51, 234, 0.8); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Game-specific styles */
+.game-card {
+  @apply bg-gradient-to-br from-purple-900/20 to-blue-900/20 backdrop-blur-sm border border-purple-500/30;
+  transition: all 0.3s ease;
+}
+
+.game-card:hover {
+  @apply border-purple-400/60 shadow-lg shadow-purple-500/25;
+  transform: translateY(-2px);
+}
+
+.stat-bar {
+  @apply bg-gradient-to-r from-purple-600 to-blue-600;
+  transition: width 0.5s ease;
+}
+
+/* 3D Avatar styles */
+.avatar-container {
+  perspective: 1000px;
+}
+
+.avatar-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.avatar-3d:hover {
+  transform: rotateY(15deg) rotateX(5deg);
+}
+
+/* Particle effects */
+@keyframes particle-float {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  animation: particle-float 10s linear infinite;
+}
+
+/* Loading animations */
+.loading-spinner {
+  @apply w-8 h-8 border-4 border-purple-200 border-t-purple-600 rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive text sizing */
+.text-responsive {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}

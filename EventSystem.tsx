@@ -1,4 +1,4 @@
-import React from 'react';
+// React import removed
 import { GameEvent } from './GameState';
 
 // Advanced event templates with more sophisticated AI-like behavior

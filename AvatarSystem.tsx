@@ -1,8 +1,8 @@
-import React, { useRef, useEffect, useState, Suspense } from 'react';
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, Environment, Text, Html } from '@react-three/drei';
+import {useRef, useState, Suspense} from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, PerspectiveCamera, Environment, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+// GLTFLoader will be loaded dynamically when needed
 
 // ============================================================================
 // 🎭 ADVANCED 3D AVATAR SYSTEM v3.0 - REVOLUTIONARY AVATAR ENGINE 🎭
@@ -80,7 +80,7 @@ function Avatar3D({ config, showRelationship = true, interactive = true, size = 
   const [clicked, setClicked] = useState(false);
   
   // Animation state
-  useFrame((state, delta) => {
+  useFrame((state) => {
     if (!meshRef.current) return;
     
     // Breathing animation
@@ -151,8 +151,8 @@ function Avatar3D({ config, showRelationship = true, interactive = true, size = 
 
 // Avatar Mesh Generator
 function AvatarMesh({ config }: { config: AvatarConfig }) {
-  const bodyGeometry = useRef<THREE.CapsuleGeometry>();
-  const headGeometry = useRef<THREE.SphereGeometry>();
+  // const bodyGeometry = useRef<THREE.CapsuleGeometry>();
+  // const headGeometry = useRef<THREE.SphereGeometry>();
   
   // Generate body based on build type
   const getBodyDimensions = () => {
@@ -201,7 +201,7 @@ function AvatarMesh({ config }: { config: AvatarConfig }) {
 }
 
 // Hair Component
-function HairComponent({ config, headPosition }: { config: AvatarConfig; headPosition: number[] }) {
+function HairComponent({ config, headPosition }: { config: AvatarConfig; headPosition: [number, number, number] }) {
   if (config.hair.style === 'bald') return null;
   
   const getHairGeometry = () => {
@@ -230,7 +230,7 @@ function HairComponent({ config, headPosition }: { config: AvatarConfig; headPos
 }
 
 // Eyes Component
-function EyesComponent({ config, headPosition }: { config: AvatarConfig; headPosition: number[] }) {
+function EyesComponent({ config, headPosition }: { config: AvatarConfig; headPosition: [number, number, number] }) {
   return (
     <group>
       {/* Left Eye */}
