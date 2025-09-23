@@ -11,6 +11,11 @@ import IntegratedFinancialSystem from './IntegratedFinancialSystem';
 import VRARSystem from './VRARSystem';
 import MasterControlDashboard from './MasterControlDashboard';
 import UltimateGameplayLoop from './UltimateGameplayLoop';
+import VoiceAIAssistant from './VoiceAIAssistant';
+import MultiplayerSystem from './MultiplayerSystem';
+import BlockchainRewardsSystem from './BlockchainRewardsSystem';
+import ARCameraSystem from './ARCameraSystem';
+import AICareerMentor from './AICareerMentor';
 import { 
   Play, User, Trophy, Star, Zap, Heart, DollarSign, 
   Clock, Activity, Target, Award, TrendingUp, Brain,
@@ -353,7 +358,7 @@ export function DemoGame() {
 
           {/* Advanced Systems Tabs */}
           <Tabs defaultValue="financial" className="w-full">
-            <TabsList className="grid w-full grid-cols-5 bg-black/50 border border-purple-500/30">
+            <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8 bg-black/50 border border-purple-500/30 text-xs">
               <TabsTrigger value="financial" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
                 <DollarSign className="w-4 h-4 mr-2" />
                 Financial Suite
@@ -371,8 +376,28 @@ export function DemoGame() {
                 Career
               </TabsTrigger>
               <TabsTrigger value="vrar" className="data-[state=active]:bg-cyan-600 data-[state=active]:text-white">
-                <Eye className="w-4 h-4 mr-2" />
+                <Eye className="w-4 h-4 mr-1" />
                 VR/AR
+              </TabsTrigger>
+              <TabsTrigger value="voice" className="data-[state=active]:bg-indigo-600 data-[state=active]:text-white">
+                <Brain className="w-4 h-4 mr-1" />
+                Voice AI
+              </TabsTrigger>
+              <TabsTrigger value="multiplayer" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+                <Users className="w-4 h-4 mr-1" />
+                Multiplayer
+              </TabsTrigger>
+              <TabsTrigger value="blockchain" className="data-[state=active]:bg-yellow-600 data-[state=active]:text-white">
+                <Star className="w-4 h-4 mr-1" />
+                Blockchain
+              </TabsTrigger>
+              <TabsTrigger value="ar_camera" className="data-[state=active]:bg-pink-600 data-[state=active]:text-white">
+                <Eye className="w-4 h-4 mr-1" />
+                AR Camera
+              </TabsTrigger>
+              <TabsTrigger value="ai_mentor" className="data-[state=active]:bg-orange-600 data-[state=active]:text-white">
+                <Brain className="w-4 h-4 mr-1" />
+                AI Mentor
               </TabsTrigger>
             </TabsList>
             
@@ -432,6 +457,143 @@ export function DemoGame() {
                     ...prev,
                     experience: prev.experience + 25,
                     performance: Math.min(100, prev.performance + 5)
+                  }));
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="voice" className="mt-6">
+              <VoiceAIAssistant 
+                playerStats={{
+                  experience: stats.experience,
+                  skills: skills,
+                  performance: stats.performance
+                }}
+                onVoiceCommand={(command, action, parameters) => {
+                  console.log('Voice command:', command, action, parameters);
+                  // Handle voice commands and update stats
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + 10,
+                    performance: Math.min(100, prev.performance + 1)
+                  }));
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="multiplayer" className="mt-6">
+              <MultiplayerSystem 
+                currentPlayerId="player_current"
+                onTeamChallengeJoin={(challengeId) => {
+                  console.log('Joined team challenge:', challengeId);
+                  // Grant teamwork and experience bonuses
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + 50,
+                    performance: Math.min(100, prev.performance + 3)
+                  }));
+                  setSkills(prev => ({
+                    ...prev,
+                    leadership: Math.min(100, prev.leadership + 5),
+                    networking: Math.min(100, prev.networking + 3)
+                  }));
+                }}
+                onHelpRequest={(playerId, requestType) => {
+                  console.log('Help request:', playerId, requestType);
+                  // Grant collaboration bonuses
+                  setSkills(prev => ({
+                    ...prev,
+                    communication: Math.min(100, prev.communication + 2),
+                    networking: Math.min(100, prev.networking + 2)
+                  }));
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="blockchain" className="mt-6">
+              <BlockchainRewardsSystem 
+                playerStats={{
+                  experience: stats.experience,
+                  skills: skills,
+                  performance: stats.performance,
+                  level: Math.floor(stats.experience / 100) + 1
+                }}
+                onTokenEarned={(amount, token) => {
+                  console.log('Earned tokens:', amount, token);
+                  // Add financial bonus for crypto earnings
+                  setStats(prev => ({
+                    ...prev,
+                    money: prev.money + (amount * 2.45) // Convert tokens to USD
+                  }));
+                }}
+                onNFTMinted={(nft) => {
+                  console.log('NFT minted:', nft.name);
+                  // Grant significant bonuses for NFT achievements
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + 100,
+                    performance: Math.min(100, prev.performance + 5)
+                  }));
+                  setAchievements(prev => [...prev, nft.name]);
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="ar_camera" className="mt-6">
+              <ARCameraSystem 
+                onGuestRecognized={(guest) => {
+                  console.log('Guest recognized:', guest.name);
+                  // Grant hospitality and networking bonuses
+                  setSkills(prev => ({
+                    ...prev,
+                    hospitality: Math.min(100, prev.hospitality + 3),
+                    networking: Math.min(100, prev.networking + 2)
+                  }));
+                }}
+                onRoomAnalyzed={(room) => {
+                  console.log('Room analyzed:', room.roomNumber);
+                  // Grant efficiency and attention to detail bonuses
+                  setSkills(prev => ({
+                    ...prev,
+                    efficiency: Math.min(100, prev.efficiency + 2)
+                  }));
+                }}
+                onTrainingComplete={(scenario, score) => {
+                  console.log('AR training complete:', scenario.name, score);
+                  // Grant significant training bonuses
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + scenario.completion.rewards.experience,
+                    performance: Math.min(100, prev.performance + 8)
+                  }));
+                }}
+              />
+            </TabsContent>
+            
+            <TabsContent value="ai_mentor" className="mt-6">
+              <AICareerMentor 
+                playerStats={{
+                  experience: stats.experience,
+                  skills: skills,
+                  performance: stats.performance,
+                  level: Math.floor(stats.experience / 100) + 1
+                }}
+                onAdviceImplemented={(advice) => {
+                  console.log('Advice implemented:', advice.advice.title);
+                  // Grant significant development bonuses
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + advice.success.rewards.experience,
+                    money: prev.money + advice.success.rewards.money,
+                    performance: Math.min(100, prev.performance + 10)
+                  }));
+                }}
+                onCareerGoalSet={(goal, timeframe) => {
+                  console.log('Career goal set:', goal, timeframe);
+                  // Grant motivation and planning bonuses
+                  setStats(prev => ({
+                    ...prev,
+                    experience: prev.experience + 25
                   }));
                 }}
               />
