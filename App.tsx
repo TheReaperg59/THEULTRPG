@@ -1,18 +1,23 @@
 import { GameProvider, useGameState } from './components/GameState';
-import { MainMenu } from './components/MainMenu';
+import { MainMenuEnhanced } from './MainMenuEnhanced';
 import { CharacterCreation } from './components/CharacterCreation';
 import { Interview } from './components/Interview';
 import { OfferLetter } from './components/OfferLetter';
 import { Orientation } from './components/Orientation';
 import { Gameplay } from './components/Gameplay';
 import { Dashboard } from './components/Dashboard';
+import { EnhancedAudioProvider } from './components/EnhancedAudioSystem';
+import { AccessibilityProvider, SkipNavigation } from './components/AccessibilitySystem';
+import { GameBalanceProvider } from './components/GameBalanceSystem';
+import './styles/animations.css';
+import './styles/accessibility.css';
 
 function GameContent() {
   const { phase } = useGameState();
 
   switch (phase) {
     case 'menu':
-      return <MainMenu />;
+      return <MainMenuEnhanced />;
     case 'character':
       return <CharacterCreation />;
     case 'interview':
@@ -32,10 +37,17 @@ function GameContent() {
 
 export default function App() {
   return (
-    <GameProvider>
-      <div className="size-full">
-        <GameContent />
-      </div>
-    </GameProvider>
+    <AccessibilityProvider>
+      <EnhancedAudioProvider>
+        <GameBalanceProvider>
+          <GameProvider>
+            <SkipNavigation />
+            <div id="main-content" className="size-full" tabIndex={-1}>
+              <GameContent />
+            </div>
+          </GameProvider>
+        </GameBalanceProvider>
+      </EnhancedAudioProvider>
+    </AccessibilityProvider>
   );
 }
